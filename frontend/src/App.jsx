@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+const API_URL = "https://projectfsd.onrender.com";
 
 export default function App() {
   const [tickets, setTickets] = useState([]);
@@ -21,7 +22,7 @@ export default function App() {
   const fetchTickets = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/tickets');
+      const res = await fetch('https://projectfsd.onrender.com/api/tickets');
       const data = await res.json();
       setTickets(data);
     } catch (err) {
@@ -42,7 +43,7 @@ export default function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/tickets', {
+      const res = await fetch('https://projectfsd.onrender.com/api/tickets', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -86,7 +87,7 @@ export default function App() {
     if (role !== 'admin') return;
 
     try {
-      const res = await fetch(`/api/tickets/${id}`, {
+      const res = await fetch(`https://projectfsd.onrender.com/api/tickets/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status, role }),
@@ -109,7 +110,7 @@ export default function App() {
     if (!window.confirm('Are you sure you want to permanently delete this ticket?')) return;
 
     try {
-      const res = await fetch(`/api/tickets/${id}`, {
+      const res = await fetch(`https://projectfsd.onrender.com/api/tickets/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ role }),
